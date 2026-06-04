@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TraceCode — Understand Any Code in Seconds</title>
+  <meta name="description" content="Language-agnostic static code intelligence engine. Paste code → get complexity, insights, and AI-powered optimization." />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============== NAV ============== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="brand" aria-label="TraceCode home">
+        <span class="brand-name brand-wordmark-text">TraceCode</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#analyzer">Analyzer</a>
+      </div>
+      <button class="btn btn-primary nav-cta" onclick="scrollToAnalyzer()">
+        <i class="ti ti-bolt" aria-hidden="true"></i>
+        Try it now
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============== HERO ============== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-inner">
+      <h1 class="hero-title">
+        Understand any code <br/>
+        <span class="hero-title-accent">in seconds.</span>
+      </h1>
+      <p class="hero-sub">
+        TraceCode parses any programming language using pure structural analysis. 
+        Get complexity scores, Big-O estimates, issues, and AI-powered insights — instantly.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" onclick="scrollToAnalyzer()">
+          <i class="ti ti-player-play" aria-hidden="true"></i>
+          Analyze code
+        </button>
+        <a href="#how" class="btn btn-ghost btn-lg">
+          See how it works
+          <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">∞</span>
+          <span class="hero-stat-label">Languages supported</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">&lt;1s</span>
+          <span class="hero-stat-label">Average analysis time</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FEATURES ============== -->
+  <section id="features" class="features">
+    <div class="section-head">
+      <span class="section-eyebrow">Capabilities</span>
+      <h2 class="section-title">A complete static analyzer.<br/><span class="muted">Without the bloat.</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-purple"><i class="ti ti-language" aria-hidden="true"></i></div>
+        <h3>Language-agnostic</h3>
+        <p>Pattern + AST-style analysis. Works on Python, JavaScript, Java, C++, Rust, Go, Ruby and beyond.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-blue"><i class="ti ti-chart-dots" aria-hidden="true"></i></div>
+        <h3>Complexity score</h3>
+        <p>Dynamic scoring from nesting, loops, density and recursion. Calibrated Easy → Hard rating.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-amber"><i class="ti ti-clock-hour-4" aria-hidden="true"></i></div>
+        <h3>Time &amp; Space Big-O</h3>
+        <p>Structure-based inference of O(1), O(n), O(n log n), O(n²) and recursive bounds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-green"><i class="ti ti-alert-circle" aria-hidden="true"></i></div>
+        <h3>Issue detection</h3>
+        <p>Surfaces deep nesting, oversized blocks, recursion risks, and code-smell signals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-coral"><i class="ti ti-bulb" aria-hidden="true"></i></div>
+        <h3>Smart suggestions</h3>
+        <p>Actionable refactor tips: memoization, divide-and-conquer, helper extraction.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-teal"><i class="ti ti-sparkles" aria-hidden="true"></i></div>
+        <h3>AI Visualize</h3>
+        <p>Explain "why O(n²)", generate refactored code, and render ASCII flowcharts on demand.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== HOW IT WORKS ============== -->
+  <section id="how" class="how">
+    <div class="section-head">
+      <span class="section-eyebrow">Pipeline</span>
+      <h2 class="section-title">Three layers.<br/><span class="muted">Zero language assumptions.</span></h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-num">01</div>
+        <h3>Universal tokenizer</h3>
+        <p>Generic regex detects function patterns, loop keywords, and bracket-or-indent depth across syntaxes.</p>
+        <div class="how-tags">
+          <span>regex</span><span>tokens</span><span>structure</span>
+        </div>
+      </div>
+      <div class="how-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+      <div class="how-step">
+        <div class="how-num">02</div>
+        <h3>Structure graph</h3>
+        <p>Builds a pseudo-AST from depth, nesting, and scope grouping — no language-specific parsers needed.</p>
+        <div class="how-tags">
+          <span>depth</span><span>nesting</span><span>scopes</span>
+        </div>
+      </div>
+      <div class="how-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+      <div class="how-step">
+        <div class="how-num">03</div>
+        <h3>Feature engine</h3>
+        <p>Computes LOC, complexity score, Big-O bounds, issues and suggestions from the graph alone.</p>
+        <div class="how-tags">
+          <span>metrics</span><span>insights</span><span>AI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== ANALYZER APP ============== -->
+  <section id="analyzer" class="analyzer-section">
+    <div class="section-head">
+      <span class="section-eyebrow">Live analyzer</span>
+      <h2 class="section-title">Paste. Analyze. Understand.</h2>
+    </div>
+
+    <div class="app">
+      <!-- App Header -->
+      <div class="app-header">
+        <div class="app-header-left">
+          <div>
+            <h3 class="app-title app-wordmark-text">TraceCode</h3>
+            <p class="app-subtitle">Language-agnostic code intelligence engine</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-panel grid -->
+      <div class="app-body">
+        <!-- INPUT -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-label"><i class="ti ti-code" aria-hidden="true"></i> Paste your code</span>
+            <div class="panel-actions">
+              <button class="link-btn" onclick="clearCode()"><i class="ti ti-trash" aria-hidden="true"></i> Clear</button>
+              <button class="link-btn link-btn-accent" onclick="loadSample()"><i class="ti ti-refresh" aria-hidden="true"></i> Sample</button>
+            </div>
+          </div>
+          <textarea id="codeInput" spellcheck="false" placeholder="Paste any code — Python, JavaScript, Java, C++, Rust, Go, Ruby..."></textarea>
+          <button class="btn btn-primary btn-full" id="analyzeBtn" onclick="runAnalysis()">
+            <i class="ti ti-chart-dots" aria-hidden="true"></i>
+            <span>Analyze Code</span>
+          </button>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="panel">
+          <div id="resultsEmpty" class="results-empty">
+            <i class="ti ti-chart-bar" aria-hidden="true"></i>
+            <p>Results will appear here</p>
+          </div>
+          <div id="resultsContent" class="results hidden">
+            <div class="metrics-grid">
+              <div class="metric-card"><div class="m-head"><i class="ti ti-lines" aria-hidden="true"></i><span>Lines of code</span></div><div class="m-value" id="m-loc">0</div><div class="m-sub">non-empty</div></div>
+              <div class="metric-card"><div class="m-head"><i class="ti ti-function" aria-hidden="true"></i><span>Functions</span></div><div class="m-value" id="m-func">0</div><div class="m-sub">detected</div></div>
+              <div class="metric-card"><div class="m-head"><i class="ti ti-repeat" aria-hidden="true"></i><span>Loops</span></div><div class="m-value" id="m-loops">0</div><div class="m-sub">constructs</div></div>
+              <div class="metric-card"><div class="m-head"><i class="ti ti-stack" aria-hidden="true"></i><span>Max nesting</span></div><div class="m-value" id="m-depth">0</div><div class="m-sub">depth</div></div>
+            </div>
+
+            <div class="complexity-row">
+              <div class="gauge-card">
+                <p class="card-label">Complexity score</p>
+                <div class="gauge-wrap">
+                  <svg width="120" height="86" viewBox="0 0 120 86">
+                    <circle cx="60" cy="60" r="44" fill="none" stroke="#f1f5f9" stroke-width="10"
+                      stroke-dasharray="207 70" stroke-dashoffset="0" transform="rotate(-225 60 60)" stroke-linecap="round"/>
+                    <circle id="gauge-fill" cx="60" cy="60" r="44" fill="none" stroke="#6366f1" stroke-width="10"
+                      stroke-dasharray="0 277" stroke-dashoffset="0" transform="rotate(-225 60 60)" stroke-linecap="round"/>
+                    <text id="gauge-score" x="60" y="56" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">0</text>
+                    <text id="gauge-level" x="60" y="74" text-anchor="middle" font-size="11" fill="#6366f1">—</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="bigO-card">
+                <div class="bigO-row">
+                  <p class="card-label"><i class="ti ti-clock" aria-hidden="true"></i> Time</p>
+                  <span class="bigO-value" id="m-time">O(1)</span>
+                </div>
+                <div class="bigO-row">
+                  <p class="card-label"><i class="ti ti-device-floppy" aria-hidden="true"></i> Space</p>
+                  <span class="bigO-value" id="m-space">O(1)</span>
+                </div>
+                <div id="m-recursive-badge" class="badge badge-amber hidden">Recursive</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ISSUES + SUGGESTIONS -->
+      <div id="insightsRow" class="insights-row hidden">
+        <div class="insight-card">
+          <div class="insight-head">
+            <i class="ti ti-alert-circle insight-icon-red" aria-hidden="true"></i>
+            <span class="insight-title">Issues detected</span>
+            <span id="issues-count" class="insight-count">0</span>
+          </div>
+          <div id="issuesList"></div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-head">
+            <i class="ti ti-bulb insight-icon-amber" aria-hidden="true"></i>
+            <span class="insight-title">Optimization suggestions</span>
+          </div>
+          <div id="suggestionsList"></div>
+        </div>
+      </div>
+
+      <!-- AI VISUALIZE -->
+      <div id="aiPanel" class="ai-panel hidden">
+        <div class="ai-head">
+          <i class="ti ti-sparkles" aria-hidden="true"></i>
+          <span class="ai-title">AI Visualize</span>
+        </div>
+        <div class="ai-modes">
+          <button class="ai-mode active" data-mode="explain" onclick="setAiMode('explain')">
+            <i class="ti ti-brain" aria-hidden="true"></i> Explain complexity
+          </button>
+          <button class="ai-mode" data-mode="refactor" onclick="setAiMode('refactor')">
+            <i class="ti ti-wand" aria-hidden="true"></i> Smart refactor
+          </button>
+          <button class="ai-mode" data-mode="flowchart" onclick="setAiMode('flowchart')">
+            <i class="ti ti-sitemap" aria-hidden="true"></i> Code flowchart
+          </button>
+        </div>
+        <button class="btn btn-primary btn-full" id="aiRunBtn" onclick="runAi()">
+          <i class="ti ti-player-play" aria-hidden="true"></i>
+          <span>Run AI Analysis</span>
+        </button>
+        <div id="aiOutput" class="ai-output hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div>
+          <p class="footer-name footer-wordmark-text">TraceCode</p>
+          <p class="footer-tag">Understand any code in seconds.</p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Product</p>
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#analyzer">Analyzer</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TraceCode. Built for engineers.</span>
+    </div>
+  </footer>
+
+  <!-- config.js holds your API key. It's in .gitignore — never commit it! -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
